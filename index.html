@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perlawanan Persahabatan Futsal dan Bola Jaring 4 Penjuru 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter & Orbitron for Sports style -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        sports: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        fifa: {
+                            dark: '#0a0d14',
+                            card: '#121824',
+                            accent: '#00f0ff', /* Cyan neon */
+                            gold: '#ffd700',   /* Gold */
+                            green: '#39ff14',  /* Pitch green */
+                            purple: '#8a2be2'  /* WC 2026 purple */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .wc-gradient-bg {
+            background: radial-gradient(circle at top, #1e1135 0%, #0a0d14 100%);
+        }
+        .glass-card {
+            background: rgba(18, 24, 36, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.35);
+        }
+        .glow-gold {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0d14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff;
+        }
+    </style>
+</head>
+<body class="wc-gradient-bg text-gray-100 font-sans min-h-screen">
+
+    <!-- HEADER & TOURNAMENT HUB -->
+    <header class="relative overflow-hidden border-b border-gray-800 py-6 mb-4">
+        <!-- Background Glow Deco -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-fifa-purple/20 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="absolute -top-10 left-10 w-48 h-48 bg-fifa-accent/10 blur-[80px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <!-- FIFA 2026 Brand Concept -->
+                <div class="flex items-center gap-4">
+                    <div class="bg-gradient-to-br from-fifa-purple to-fifa-accent p-3.5 rounded-2xl shadow-lg glow-cyan flex items-center justify-center">
+                        <i class="fa-solid fa-trophy text-3xl text-white animate-pulse"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="sport-sub-badge" class="bg-fifa-accent/20 text-fifa-accent text-xs font-bold px-2.5 py-0.5 rounded-full border border-fifa-accent/30 tracking-wider">FUTSAL</span>
+                            <span class="bg-fifa-green/20 text-fifa-green text-xs font-bold px-2.5 py-0.5 rounded-full border border-fifa-green/30 tracking-wider">4 SEKOLAH</span>
+                        </div>
+                        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight font-sports bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-200 to-fifa-accent mt-1">
+                            PERLAWANAN PERSAHABATAN FUTSAL DAN BOLA JARING 4 PENJURU 2026
+                        </h1>
+                        <p class="text-gray-400 text-sm mt-0.5"><i class="fa-regular fa-clock mr-1 text-fifa-accent"></i> Masa: 8.00 Pagi – 12.00 Tengah Hari</p>
+                    </div>
+                </div>
+
+                <!-- Stats Summary Panel -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="bg-gray-900/60 border border-gray-800 rounded-xl px-4 py-2.5 text-center min-w-[100px]">
+                        <p class="text-xs text-gray-400 font-semibold tracking-wider">KEMAJUAN</p>
+                        <p id="tournament-progress" class="text-lg font-bold text-fifa-accent font-sports mt-0.5">0 / 6</p>
+                    </div>
+                    <div class="bg-gray-900/60 border border-gray-800 rounded-xl px-4 py-2.5 text-center min-w-[110px]">
+                        <p class="text-xs text-gray-400 font-semibold tracking-wider">STATUS</p>
+                        <span id="tournament-badge" class="inline-block text-xs font-bold px-2 py-0.5 mt-1 rounded bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">BELUM MULA</span>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <button onclick="simulateTournament()" class="bg-gradient-to-r from-fifa-accent to-blue-600 hover:from-fifa-accent/90 hover:to-blue-700 text-fifa-dark font-extrabold text-xs px-4 py-2 rounded-xl transition duration-300 transform hover:scale-105 shadow-md flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> SIMULASI SKOR
+                        </button>
+                        <button onclick="resetTournament()" class="bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs px-4 py-1.5 rounded-xl transition duration-300 border border-gray-700 hover:border-red-500/50 flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-rotate-right"></i> SET SEMULA
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SPORT SELECTOR TABS -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
+        <div class="flex gap-2 border-b border-gray-800/80 pb-px">
+            <button id="tab-futsal" onclick="switchSport('futsal')" class="text-sm md:text-base font-sports font-bold px-6 py-3 border-b-2 border-fifa-accent text-fifa-accent transition-all duration-300 flex items-center gap-2">
+                <i class="fa-solid fa-futbol"></i> ACARA FUTSAL
+            </button>
+            <button id="tab-netball" onclick="switchSport('netball')" class="text-sm md:text-base font-sports font-bold px-6 py-3 border-b-2 border-transparent text-gray-400 hover:text-white transition-all duration-300 flex items-center gap-2">
+                <i class="fa-solid fa-basketball"></i> ACARA BOLA JARING
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN INTERFACE -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- LEFT COLUMN: SCHEDULE & MATCHES (7 COLS) -->
+            <section class="lg:col-span-7 space-y-6">
+                <!-- SECTION TITLE -->
+                <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+                    <h2 class="text-xl font-bold font-sports flex items-center gap-2 text-white">
+                        <i class="fa-solid fa-calendar-day text-fifa-accent"></i> JADUAL & KEPUTUSAN <span id="active-sport-title" class="text-xs text-fifa-accent font-sans bg-fifa-accent/10 px-2 py-0.5 rounded border border-fifa-accent/20">FUTSAL</span>
+                    </h2>
+                    <span id="access-helper-label" class="text-xs text-red-400 font-semibold italic flex items-center gap-1"><i class="fa-solid fa-lock"></i> Sila log masuk admin untuk menukar skor</span>
+                </div>
+
+                <!-- MATCH FIXTURES CONTAINER -->
+                <div id="matches-list" class="space-y-4">
+                    <!-- Matches will be injected here dynamically by JavaScript -->
+                </div>
+
+                <!-- REHAT & PENUTUP SCHEDULE (WC TIMELINE CARD) -->
+                <div class="glass-card rounded-2xl p-5 border border-dashed border-fifa-purple/30 relative overflow-hidden">
+                    <div class="absolute -top-24 -right-24 w-48 h-48 bg-fifa-purple/10 blur-3xl rounded-full"></div>
+                    <h3 class="text-sm font-bold tracking-wider text-fifa-purple uppercase mb-4 flex items-center gap-1.5">
+                        <i class="fa-solid fa-mug-hot"></i> Rehat & Atur Cara Penutup
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Rehat Slot -->
+                        <div class="flex items-center gap-3 bg-gray-900/40 p-3.5 rounded-xl border border-gray-800/80">
+                            <div class="bg-yellow-500/10 text-yellow-400 p-2.5 rounded-lg border border-yellow-500/20 text-center min-w-[70px]">
+                                <span class="block text-[10px] font-bold uppercase tracking-wider">Masa</span>
+                                <span class="text-xs font-bold font-sports">11:00 AM</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-gray-200">Rehat / Kiraan Mata Akhir</h4>
+                                <p class="text-xs text-gray-400">Pengadil menyemak kedudukan mata & menyediakan piala kejohanan.</p>
+                            </div>
+                        </div>
+                        <!-- Penutup Slot -->
+                        <div class="flex items-center gap-3 bg-gray-900/40 p-3.5 rounded-xl border border-gray-800/80">
+                            <div class="bg-fifa-green/10 text-fifa-green p-2.5 rounded-lg border border-fifa-green/20 text-center min-w-[70px]">
+                                <span class="block text-[10px] font-bold uppercase tracking-wider">Masa</span>
+                                <span class="text-xs font-bold font-sports">11:30 AM</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-gray-200">Penyampaian Hadiah & Penutup</h4>
+                                <p class="text-xs text-gray-400">Majlis penutup rasmi, penyampaian pingat & piala pusingan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT COLUMN: STANDINGS & PODIUM (5 COLS) -->
+            <section class="lg:col-span-5 space-y-6">
+                <!-- STANDINGS CARD -->
+                <div class="glass-card rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                    <!-- Background accent -->
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-fifa-green/5 blur-3xl rounded-full"></div>
+                    
+                    <div class="flex items-center justify-between border-b border-gray-800 pb-4 mb-4">
+                        <h2 class="text-lg font-bold font-sports flex items-center gap-2 text-white">
+                            <i class="fa-solid fa-list-ol text-fifa-green"></i> CARTA KEDUDUKAN <span id="active-sport-standings" class="text-[10px] text-fifa-green font-sans bg-fifa-green/10 px-2 py-0.5 rounded border border-fifa-green/20">FUTSAL</span>
+                        </h2>
+                        <span class="text-xs font-semibold bg-fifa-green/10 text-fifa-green px-2.5 py-0.5 rounded border border-fifa-green/20">LIVE UPDATE</span>
+                    </div>
+
+                    <!-- STANDINGS TABLE -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="text-[10px] uppercase text-gray-400 font-extrabold tracking-wider border-b border-gray-800/80">
+                                    <th class="pb-2 pl-2">Ked</th>
+                                    <th class="pb-2">Pasukan</th>
+                                    <th class="pb-2 text-center" title="Main">M</th>
+                                    <th class="pb-2 text-center" title="Menang">S</th>
+                                    <th class="pb-2 text-center" title="Seri">D</th>
+                                    <th class="pb-2 text-center" title="Kalah">K</th>
+                                    <th class="pb-2 text-center" title="Gol Jaringan : Gol Bolos (Perbezaan Gol)">GF:GA (GD)</th>
+                                    <th class="pb-2 text-center text-fifa-accent" title="Jumlah Mata">MATA</th>
+                                </tr>
+                            </thead>
+                            <tbody id="standings-body" class="divide-y divide-gray-800/50">
+                                <!-- Standings rows will be injected here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Rules Notes -->
+                    <div class="mt-4 pt-4 border-t border-gray-800/60 flex items-center justify-between text-[11px] text-gray-400">
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-circle-info text-fifa-accent"></i> M:3, S:1, K:0</span>
+                        <span>Tiebreak: Mata > Perbezaan Gol (GD) > Jaringan (GF)</span>
+                    </div>
+                </div>
+
+                <!-- DYNAMIC CHAMPION PODIUM -->
+                <div id="champion-podium-card" class="glass-card rounded-2xl p-6 shadow-2xl relative overflow-hidden transition-all duration-500 transform border border-transparent">
+                    <div id="podium-glow-container" class="absolute inset-0 bg-gradient-to-b from-fifa-gold/5 via-transparent to-transparent opacity-0 transition-opacity duration-500"></div>
+                    
+                    <h3 class="text-md font-bold font-sports flex items-center justify-center gap-2 mb-6 text-center text-gray-300">
+                        <i class="fa-solid fa-crown text-fifa-gold"></i> PODIUM KEJUARAAN <i class="fa-solid fa-crown text-fifa-gold"></i>
+                    </h3>
+
+                    <!-- Podium Layout -->
+                    <div class="grid grid-cols-3 items-end gap-2 max-w-sm mx-auto pt-6 pb-2 min-h-[180px]">
+                        
+                        <!-- 2ND PLACE (LEFT) -->
+                        <div class="flex flex-col items-center">
+                            <div id="podium-team-2-logo" class="w-10 h-10 mb-2">
+                                <!-- Custom SVG Logo dynamically injected -->
+                            </div>
+                            <div class="w-full bg-slate-800/80 border border-gray-700/60 rounded-t-xl py-3 text-center">
+                                <span class="block text-2xl font-black font-sports text-gray-300">2</span>
+                                <span id="podium-team-2-name" class="text-[10px] font-bold text-gray-300 block truncate px-1 mt-1">NAIB JOHAN</span>
+                            </div>
+                        </div>
+
+                        <!-- 1ST PLACE (CENTER) -->
+                        <div class="flex flex-col items-center transform -translate-y-4">
+                            <!-- Glowing Trophy icon -->
+                            <div class="relative mb-2">
+                                <div id="trophy-glow" class="absolute inset-0 bg-fifa-gold/30 blur-xl rounded-full scale-150 animate-pulse opacity-0"></div>
+                                <i class="fa-solid fa-trophy text-4xl text-fifa-gold drop-shadow-[0_0_15px_rgba(255,215,0,0.6)] relative z-10"></i>
+                            </div>
+                            <div id="podium-team-1-logo" class="w-14 h-14 mb-2">
+                                <!-- Dynamic SVG -->
+                            </div>
+                            <div class="w-full bg-gradient-to-b from-fifa-gold/30 to-fifa-gold/10 border-2 border-fifa-gold/50 rounded-t-2xl py-6 text-center relative shadow-lg">
+                                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-fifa-gold text-fifa-dark text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider">CHAMPION</div>
+                                <span class="block text-3xl font-black font-sports text-fifa-gold">1</span>
+                                <span id="podium-team-1-name" class="text-xs font-black text-white block truncate px-1 mt-1">JOHAN</span>
+                            </div>
+                        </div>
+
+                        <!-- 3RD PLACE (RIGHT) -->
+                        <div class="flex flex-col items-center">
+                            <div id="podium-team-3-logo" class="w-10 h-10 mb-2">
+                                <!-- Dynamic SVG -->
+                            </div>
+                            <div class="w-full bg-amber-900/40 border border-amber-900/50 rounded-t-xl py-2 text-center">
+                                <span class="block text-xl font-black font-sports text-amber-600">3</span>
+                                <span id="podium-team-3-name" class="text-[10px] font-bold text-amber-600 block truncate px-1 mt-1">TEMPAT KE-3</span>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <!-- Dynamic Bottom Message -->
+                    <div id="podium-announcement" class="text-center mt-6 text-xs text-gray-400 bg-gray-900/50 py-2.5 px-3 rounded-xl border border-gray-800/80">
+                        Isi skor semua perlawanan untuk menobatkan Juara Futsal Kejohanan!
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ADMIN FLOATING BUTTON & TOAST -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
+        <div id="admin-toast" class="hidden bg-gray-900/95 border border-fifa-accent/40 px-4 py-2.5 rounded-xl text-xs shadow-xl backdrop-blur-md transition-all duration-300"></div>
+        <button id="admin-toggle-btn" onclick="toggleAdminMode()" class="bg-gradient-to-r from-gray-800 to-gray-900 text-white font-bold p-3.5 rounded-full shadow-2xl hover:scale-105 transition duration-300 border border-gray-700 hover:border-fifa-accent flex items-center justify-center gap-2">
+            <i id="admin-btn-icon" class="fa-solid fa-lock text-red-400 animate-pulse"></i>
+            <span id="admin-btn-text" class="text-xs tracking-wider pr-1">PELAWAT</span>
+        </button>
+    </div>
+
+    <!-- ADMIN PASSWORD MODAL -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-card rounded-2xl max-w-sm w-full p-6 border border-fifa-accent/30 relative shadow-2xl">
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="bg-fifa-accent/10 text-fifa-accent w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 border border-fifa-accent/20">
+                    <i class="fa-solid fa-shield-halved text-xl"></i>
+                </div>
+                <h3 class="text-lg font-bold font-sports text-white">LOG MASUK ADMIN</h3>
+                <p class="text-xs text-gray-400 mt-1">Sila masukkan kata laluan keselamatan untuk mengaktifkan kebenaran menukar skor.</p>
+                <p class="text-[10px] text-gray-500 mt-0.5">(Dapatkan kata laluan rasmi daripada <span class="text-fifa-accent font-mono">Pihak Urus Setia</span>)</p>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">KATA LALUAN</label>
+                    <input type="password" id="admin-password-input" placeholder="Masukkan kata laluan..." class="w-full bg-gray-900/90 border border-gray-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-fifa-accent text-white" />
+                </div>
+                <button onclick="verifyAdminPassword()" class="w-full bg-gradient-to-r from-fifa-accent to-blue-600 hover:from-fifa-accent/90 hover:to-blue-700 text-fifa-dark font-extrabold text-sm py-3 rounded-xl transition duration-300">
+                    SAHKAN & MASUK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-800 py-8 mt-auto text-center text-xs text-gray-500 bg-[#07090e]">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-sports tracking-widest text-fifa-accent/60 mb-2 text-sm">FIFA FUTSAL & BOLA JARING CHAMPIONSHIP HUB 2026</p>
+            <p>&copy; 2026 Friendly Match 4 Sekolah. Direka untuk kelancaran penganjuran sukan.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK Implementation -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Expose Firebase services securely to the global window context
+        window.firebaseApp = {
+            initializeApp,
+            getAuth,
+            signInAnonymously,
+            signInWithCustomToken,
+            getFirestore,
+            doc,
+            setDoc,
+            onSnapshot
+        };
+
+        // Automatically trigger synchronization after load
+        if (typeof window.initFirebaseSync === 'function') {
+            window.initFirebaseSync();
+        }
+    </script>
+
+    <script>
+        // TEAMS INITIAL CONFIGURATION
+        const TEAMS = {
+            'SKB': {
+                id: 'SKB',
+                name: 'SK Bangsar',
+                short: 'SKB',
+                color: '#3b82f6', // Blue
+                borderColor: '#1d4ed8',
+                logoText: 'B',
+                gradient: 'from-blue-600 to-indigo-600'
+            },
+            'SSP': {
+                id: 'SSP',
+                name: 'SK Seri Permaisuri',
+                short: 'SSP',
+                color: '#ef4444', // Red
+                borderColor: '#b91c1c',
+                logoText: 'P',
+                gradient: 'from-red-600 to-rose-700'
+            },
+            'SBB': {
+                id: 'SBB',
+                name: 'SK Bukit Bandaraya',
+                short: 'SBB',
+                color: '#10b981', // Green
+                borderColor: '#047857',
+                logoText: 'B',
+                gradient: 'from-emerald-600 to-teal-700'
+            },
+            'SSS': {
+                id: 'SSS',
+                name: 'SK Seri Suria',
+                short: 'SSS',
+                color: '#f97316', // Orange
+                borderColor: '#c2410c',
+                logoText: 'S',
+                gradient: 'from-orange-500 to-amber-600'
+            }
+        };
+
+        // TRACK SPORT ACTIVE STATE
+        let activeSport = 'futsal';
+
+        // FUTSAL MATCH SCHEDULE
+        let FUTSAL_MATCHES = [
+            { id: 1, time: '8.00 – 8.30 pagi', home: 'SKB', away: 'SSP', homeScore: null, awayScore: null },
+            { id: 2, time: '8.30 – 9.00 pagi', home: 'SBB', away: 'SSS', homeScore: null, awayScore: null },
+            { id: 3, time: '9.00 – 9.30 pagi', home: 'SKB', away: 'SBB', homeScore: null, awayScore: null },
+            { id: 4, time: '9.30 – 10.00 pagi', home: 'SSP', away: 'SSS', homeScore: null, awayScore: null },
+            { id: 5, time: '10.00 – 10.30 pagi', home: 'SKB', away: 'SSS', homeScore: null, awayScore: null },
+            { id: 6, time: '10.30 – 11.00 pagi', home: 'SSP', away: 'SBB', homeScore: null, awayScore: null }
+        ];
+
+        // BOLA JARING (NETBALL) MATCH SCHEDULE
+        let NETBALL_MATCHES = [
+            { id: 1, time: '8.00 – 8.30 pagi', home: 'SKB', away: 'SSP', homeScore: null, awayScore: null },
+            { id: 2, time: '8.30 – 9.00 pagi', home: 'SBB', away: 'SSS', homeScore: null, awayScore: null },
+            { id: 3, time: '9.00 – 9.30 pagi', home: 'SKB', away: 'SBB', homeScore: null, awayScore: null },
+            { id: 4, time: '9.30 – 10.00 pagi', home: 'SSP', away: 'SSS', homeScore: null, awayScore: null },
+            { id: 5, time: '10.00 – 10.30 pagi', home: 'SKB', away: 'SSS', homeScore: null, awayScore: null },
+            { id: 6, time: '10.30 – 11.00 pagi', home: 'SSP', away: 'SBB', homeScore: null, awayScore: null }
+        ];
+
+        // Active Matches Pointer
+        let MATCHES = FUTSAL_MATCHES;
+
+        // Admin Security Settings
+        let isAdmin = sessionStorage.getItem('isAdmin') === 'true';
+        let db = null;
+        let auth = null;
+        let appId = typeof __app_id !== 'undefined' ? __app_id : 'futsal-netball-2026';
+
+        // Toast Helper
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('admin-toast');
+            if (!toast) return;
+            toast.innerText = message;
+            toast.className = `fixed bottom-24 right-6 z-50 bg-gray-900/95 border px-4 py-2.5 rounded-xl text-xs shadow-xl backdrop-blur-md transition-all duration-300 ${
+                type === 'error' ? 'border-red-500 text-red-400' : 'border-fifa-accent text-fifa-accent'
+            }`;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Initialize Cloud Synchronization
+        window.initFirebaseSync = async function() {
+            if (typeof __firebase_config === 'undefined' || !window.firebaseApp) {
+                showToast("Mod offline aktif. Skor disimpan pada peranti semasa sahaja.", "info");
+                return;
+            }
+            try {
+                const fb = window.firebaseApp;
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = fb.initializeApp(firebaseConfig);
+                auth = fb.getAuth(app);
+                db = fb.getFirestore(app);
+
+                // Authenticate before query
+                let user;
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    user = await fb.signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    user = await fb.signInAnonymously(auth);
+                }
+
+                if (user) {
+                    // Sync scores
+                    const docRef = fb.doc(db, 'artifacts', appId, 'public', 'data', 'scores', 'current_state');
+                    fb.onSnapshot(docRef, (docSnap) => {
+                        if (docSnap.exists()) {
+                            const cloudData = docSnap.data();
+                            if (cloudData.futsal) FUTSAL_MATCHES = cloudData.futsal;
+                            if (cloudData.netball) NETBALL_MATCHES = cloudData.netball;
+                            
+                            // Re-bind pointer based on sport
+                            MATCHES = (activeSport === 'futsal') ? FUTSAL_MATCHES : NETBALL_MATCHES;
+                            
+                            renderMatches();
+                            calculateAndRenderAll();
+                        } else {
+                            if (isAdmin) {
+                                saveStateToCloud();
+                            }
+                        }
+                    }, (error) => {
+                        console.error("Firestore sync error:", error);
+                    });
+                }
+            } catch (err) {
+                console.error("Firebase connection error:", err);
+                showToast("Gagal menyambung ke pangkalan data awan.", "error");
+            }
+        };
+
+        // Write state to database securely
+        async function saveStateToCloud() {
+            if (!db || !auth || !auth.currentUser) return;
+            const fb = window.firebaseApp;
+            const docRef = fb.doc(db, 'artifacts', appId, 'public', 'data', 'scores', 'current_state');
+            try {
+                await fb.setDoc(docRef, {
+                    futsal: FUTSAL_MATCHES,
+                    netball: NETBALL_MATCHES,
+                    updatedAt: new Date().toISOString(),
+                    updatedBy: auth.currentUser.uid
+                });
+            } catch (err) {
+                console.error("Save state error:", err);
+                showToast("Gagal mengemas kini data awan.", "error");
+            }
+        }
+
+        // Function to render custom SVG badges for schools dynamically
+        function generateTeamBadgeSVG(teamId, size = 'w-10 h-10') {
+            const team = TEAMS[teamId];
+            if (!team) return '';
+            return `
+                <svg class="${size} filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="grad-${teamId}-${activeSport}" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="${team.color}" />
+                            <stop offset="100%" stop-color="${team.borderColor}" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M50 5 L85 25 L85 65 L50 95 L15 65 L15 25 Z" fill="url(#grad-${teamId}-${activeSport})" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+                    <circle cx="50" cy="50" r="24" fill="rgba(0,0,0,0.3)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+                    <!-- Mini Football/Netball Graphic inside shield -->
+                    <circle cx="50" cy="50" r="16" fill="none" stroke="rgba(255,255,255,0.15)" stroke-dasharray="2,2" stroke-width="1"/>
+                    <text x="50" y="58" font-family="'Orbitron', sans-serif" font-size="24" font-weight="900" fill="#ffffff" text-anchor="middle">${team.logoText}</text>
+                    <!-- Small star overlay -->
+                    <polygon points="50,14 53,20 60,20 55,24 57,30 50,26 43,30 45,24 40,20 47,20" fill="#ffd700" />
+                </svg>
+            `;
+        }
+
+        // Switch between Futsal and Bola Jaring Tabs
+        function switchSport(sport) {
+            activeSport = sport;
+            const tabFutsal = document.getElementById('tab-futsal');
+            const tabNetball = document.getElementById('tab-netball');
+            const subBadge = document.getElementById('sport-sub-badge');
+            const activeTitle = document.getElementById('active-sport-title');
+            const activeStandings = document.getElementById('active-sport-standings');
+
+            if (sport === 'futsal') {
+                MATCHES = FUTSAL_MATCHES;
+                tabFutsal.className = "text-sm md:text-base font-sports font-bold px-6 py-3 border-b-2 border-fifa-accent text-fifa-accent transition-all duration-300 flex items-center gap-2";
+                tabNetball.className = "text-sm md:text-base font-sports font-bold px-6 py-3 border-b-2 border-transparent text-gray-400 hover:text-white transition-all duration-300 flex items-center gap-2";
+                
+                subBadge.innerText = "FUTSAL";
+                subBadge.className = "bg-fifa-accent/20 text-fifa-accent text-xs font-bold px-2.5 py-0.5 rounded-full border border-fifa-accent/30 tracking-wider";
+                
+                activeTitle.innerText = "FUTSAL";
+                activeTitle.className = "text-xs text-fifa-accent font-sans bg-fifa-accent/10 px-2 py-0.5 rounded border border-fifa-accent/20";
+                
+                activeStandings.innerText = "FUTSAL";
+                activeStandings.className = "text-[10px] text-fifa-accent font-sans bg-fifa-accent/10 px-2 py-0.5 rounded border border-fifa-accent/20";
+            } else {
+                MATCHES = NETBALL_MATCHES;
+                tabNetball.className = "text-sm md:text-base font-sports font-bold px-6 py-3 border-b-2 border-fifa-accent text-fifa-accent transition-all duration-300 flex items-center gap-2";
+                tabFutsal.className = "text-sm md:text-base font-sports font-bold px-6 py-3 border-b-2 border-transparent text-gray-400 hover:text-white transition-all duration-300 flex items-center gap-2";
+                
+                subBadge.innerText = "BOLA JARING";
+                subBadge.className = "bg-pink-500/20 text-pink-400 text-xs font-bold px-2.5 py-0.5 rounded-full border border-pink-500/30 tracking-wider";
+                
+                activeTitle.innerText = "BOLA JARING";
+                activeTitle.className = "text-xs text-pink-400 font-sans bg-pink-500/10 px-2 py-0.5 rounded border border-pink-500/20";
+                
+                activeStandings.innerText = "BOLA JARING";
+                activeStandings.className = "text-[10px] text-pink-400 font-sans bg-pink-500/10 px-2 py-0.5 rounded border border-pink-500/20";
+            }
+
+            renderMatches();
+            calculateAndRenderAll();
+        }
+
+        // Render fixtures list dynamically with inputs (supports Read-Only lock)
+        function renderMatches() {
+            const container = document.getElementById('matches-list');
+            container.innerHTML = '';
+
+            MATCHES.forEach(match => {
+                const homeTeam = TEAMS[match.home];
+                const awayTeam = TEAMS[match.away];
+                const isPlayed = match.homeScore !== null && match.awayScore !== null;
+                const activeBorderClass = isPlayed 
+                    ? (activeSport === 'futsal' ? 'border-fifa-accent/40 bg-fifa-card/90' : 'border-pink-500/40 bg-fifa-card/90') 
+                    : 'border-gray-800/80 bg-fifa-card/50';
+
+                const focusClass = activeSport === 'futsal' ? 'focus:border-fifa-accent' : 'focus:border-pink-500';
+
+                const html = `
+                    <div id="match-card-${match.id}" class="glass-card rounded-2xl p-4 md:p-5 border transition-all duration-300 ${activeBorderClass} relative group hover:border-gray-700">
+                        <!-- Match Time & Badge Tag -->
+                        <div class="flex items-center justify-between mb-4 text-xs">
+                            <span class="bg-gray-800 text-gray-300 font-sports font-semibold px-2.5 py-1 rounded-lg border border-gray-700 flex items-center gap-1.5">
+                                <i class="fa-regular fa-clock ${activeSport === 'futsal' ? 'text-fifa-accent' : 'text-pink-400'}"></i> ${match.time}
+                            </span>
+                            <span class="text-xs uppercase font-extrabold tracking-wider font-sports text-gray-500">
+                                PERLAWANAN ${match.id}
+                            </span>
+                        </div>
+
+                        <!-- Matchup Grid -->
+                        <div class="grid grid-cols-12 items-center gap-3">
+                            
+                            <!-- Home Team -->
+                            <div class="col-span-4 flex flex-col md:flex-row items-center gap-2 md:gap-3 text-center md:text-left">
+                                <div class="flex-shrink-0">
+                                    ${generateTeamBadgeSVG(match.home, 'w-12 h-12 md:w-14 md:h-14')}
+                                </div>
+                                <div class="min-w-0">
+                                    <h4 class="font-bold text-sm md:text-base text-gray-100 truncate">${homeTeam.name}</h4>
+                                    <span class="text-xs text-gray-400 font-sports font-semibold">${homeTeam.short}</span>
+                                </div>
+                            </div>
+
+                            <!-- VS / Score Input Area (Locked if !isAdmin) -->
+                            <div class="col-span-4 flex items-center justify-center gap-2">
+                                <input 
+                                    type="number" 
+                                    min="0" 
+                                    placeholder="0" 
+                                    value="${match.homeScore !== null ? match.homeScore : ''}" 
+                                    oninput="onScoreChange(${match.id}, 'home', this.value)"
+                                    ${!isAdmin ? 'disabled' : ''}
+                                    class="w-12 h-12 text-center text-xl font-black font-sports bg-gray-900 border-2 border-gray-800 rounded-xl ${focusClass} focus:outline-none transition-all text-white placeholder-gray-700 focus:glow-cyan ${!isAdmin ? 'opacity-70 cursor-not-allowed' : ''}"
+                                />
+                                <span class="text-xs font-bold font-sports text-gray-500 px-1">VS</span>
+                                <input 
+                                    type="number" 
+                                    min="0" 
+                                    placeholder="0" 
+                                    value="${match.awayScore !== null ? match.awayScore : ''}" 
+                                    oninput="onScoreChange(${match.id}, 'away', this.value)"
+                                    ${!isAdmin ? 'disabled' : ''}
+                                    class="w-12 h-12 text-center text-xl font-black font-sports bg-gray-900 border-2 border-gray-800 rounded-xl ${focusClass} focus:outline-none transition-all text-white placeholder-gray-700 focus:glow-cyan ${!isAdmin ? 'opacity-70 cursor-not-allowed' : ''}"
+                                />
+                            </div>
+
+                            <!-- Away Team -->
+                            <div class="col-span-4 flex flex-col md:flex-row-reverse items-center gap-2 md:gap-3 text-center md:text-right">
+                                <div class="flex-shrink-0">
+                                    ${generateTeamBadgeSVG(match.away, 'w-12 h-12 md:w-14 md:h-14')}
+                                </div>
+                                <div class="min-w-0">
+                                    <h4 class="font-bold text-sm md:text-base text-gray-100 truncate">${awayTeam.name}</h4>
+                                    <span class="text-xs text-gray-400 font-sports font-semibold">${awayTeam.short}</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        // Capture user input and re-calculate standings dynamically
+        function onScoreChange(matchId, side, value) {
+            if (!isAdmin) {
+                showToast("Mod Lihat Sahaja. Sila log masuk admin untuk menukar skor.", "error");
+                renderMatches();
+                return;
+            }
+
+            const index = MATCHES.findIndex(m => m.id === matchId);
+            if (index === -1) return;
+
+            const score = value === '' ? null : parseInt(value, 10);
+            if (side === 'home') {
+                MATCHES[index].homeScore = score;
+            } else {
+                MATCHES[index].awayScore = score;
+            }
+
+            // Visual updates for inputs & cards
+            const card = document.getElementById(`match-card-${matchId}`);
+            if (MATCHES[index].homeScore !== null && MATCHES[index].awayScore !== null) {
+                card.classList.remove('border-gray-800/80', 'bg-fifa-card/50');
+                if (activeSport === 'futsal') {
+                    card.classList.add('border-fifa-accent/40', 'bg-fifa-card/90');
+                } else {
+                    card.classList.add('border-pink-500/40', 'bg-fifa-card/90');
+                }
+            } else {
+                card.classList.remove('border-fifa-accent/40', 'border-pink-500/40', 'bg-fifa-card/90');
+                card.classList.add('border-gray-800/80', 'bg-fifa-card/50');
+            }
+
+            calculateAndRenderAll();
+            saveStateToCloud();
+        }
+
+        // Simulate all matches automatically with realistic scores
+        function simulateTournament() {
+            if (!isAdmin) {
+                showToast("Dihalang! Hanya pengurus kejohanan boleh simulasi markah.", "error");
+                return;
+            }
+
+            MATCHES.forEach(match => {
+                if (activeSport === 'futsal') {
+                    // Realistic futsal scores (usually between 0 and 6)
+                    match.homeScore = Math.floor(Math.random() * 6);
+                    match.awayScore = Math.floor(Math.random() * 6);
+                } else {
+                    // Realistic netball scores (usually between 5 and 25)
+                    match.homeScore = Math.floor(Math.random() * 16) + 5;
+                    match.awayScore = Math.floor(Math.random() * 16) + 5;
+                }
+            });
+            
+            renderMatches();
+            calculateAndRenderAll();
+            saveStateToCloud();
+        }
+
+        // Reset the active board
+        function resetTournament() {
+            if (!isAdmin) {
+                showToast("Dihalang! Hanya pengurus kejohanan boleh set semula.", "error");
+                return;
+            }
+
+            MATCHES.forEach(match => {
+                match.homeScore = null;
+                match.awayScore = null;
+            });
+            renderMatches();
+            calculateAndRenderAll();
+            saveStateToCloud();
+        }
+
+        // Core calculation logic: points, GD, GF etc.
+        function calculateAndRenderAll() {
+            // Initialize teams standings dictionary
+            let standings = {};
+            Object.keys(TEAMS).forEach(key => {
+                standings[key] = {
+                    id: key,
+                    name: TEAMS[key].name,
+                    played: 0,
+                    won: 0,
+                    draw: 0,
+                    lost: 0,
+                    gf: 0, // Goals For
+                    ga: 0, // Goals Against
+                    gd: 0, // Goal Difference
+                    pts: 0 // Points
+                };
+            });
+
+            let playedMatchesCount = 0;
+
+            // Iterate over active matches
+            MATCHES.forEach(match => {
+                if (match.homeScore !== null && match.awayScore !== null) {
+                    playedMatchesCount++;
+                    const h = match.home;
+                    const a = match.away;
+                    const hScore = match.homeScore;
+                    const aScore = match.awayScore;
+
+                    // Update stats
+                    standings[h].played++;
+                    standings[a].played++;
+                    
+                    standings[h].gf += hScore;
+                    standings[h].ga += aScore;
+                    standings[a].gf += aScore;
+                    standings[a].ga += hScore;
+
+                    if (hScore > aScore) {
+                        standings[h].won++;
+                        standings[h].pts += 3;
+                        standings[a].lost++;
+                    } else if (hScore < aScore) {
+                        standings[a].won++;
+                        standings[a].pts += 3;
+                        standings[h].lost++;
+                    } else {
+                        standings[h].draw++;
+                        standings[h].pts += 1;
+                        standings[a].draw++;
+                        standings[a].pts += 1;
+                    }
+                }
+            });
+
+            // Calculate Goal Difference
+            Object.keys(standings).forEach(key => {
+                standings[key].gd = standings[key].gf - standings[key].ga;
+            });
+
+            // Sort logic: 1. Points (Mata), 2. Goal Difference (GD), 3. Goals For (GF)
+            let sortedTeams = Object.values(standings).sort((a, b) => {
+                if (b.pts !== a.pts) return b.pts - a.pts;
+                if (b.gd !== a.gd) return b.gd - a.gd;
+                return b.gf - a.gf;
+            });
+
+            // Update UI: Header Statistics
+            document.getElementById('tournament-progress').innerText = `${playedMatchesCount} / 6`;
+            const statusBadge = document.getElementById('tournament-badge');
+            if (playedMatchesCount === 0) {
+                statusBadge.innerText = "BELUM MULA";
+                statusBadge.className = "inline-block text-xs font-bold px-2 py-0.5 mt-1 rounded bg-yellow-500/20 text-yellow-400 border border-yellow-500/30";
+            } else if (playedMatchesCount < 6) {
+                statusBadge.innerText = "SEDANG BERLANGSUNG";
+                statusBadge.className = "inline-block text-xs font-bold px-2 py-0.5 mt-1 rounded bg-blue-500/20 text-blue-400 border border-blue-500/30";
+            } else {
+                statusBadge.innerText = "SELESAI";
+                const badgeColorClass = activeSport === 'futsal' 
+                    ? "bg-fifa-green/20 text-fifa-green border border-fifa-green/30" 
+                    : "bg-pink-500/20 text-pink-400 border border-pink-500/30";
+                statusBadge.className = "inline-block text-xs font-bold px-2 py-0.5 mt-1 rounded " + badgeColorClass;
+            }
+
+            renderStandingsTable(sortedTeams);
+            updatePodium(sortedTeams, playedMatchesCount);
+        }
+
+        function renderStandingsTable(sortedTeams) {
+            const tbody = document.getElementById('standings-body');
+            tbody.innerHTML = '';
+
+            sortedTeams.forEach((team, index) => {
+                const isChampionRow = index === 0;
+                const positionStyle = isChampionRow 
+                    ? 'text-fifa-gold font-extrabold' 
+                    : 'text-gray-400 font-semibold';
+                
+                const highlightBg = isChampionRow 
+                    ? 'bg-fifa-gold/5 border-l-2 border-fifa-gold' 
+                    : 'hover:bg-gray-800/20';
+
+                const ptsColorClass = activeSport === 'futsal' ? 'text-fifa-accent' : 'text-pink-400';
+                const gdColorClass = team.gd >= 0 
+                    ? (activeSport === 'futsal' ? 'text-fifa-green' : 'text-pink-400') 
+                    : 'text-red-400';
+
+                const html = `
+                    <tr class="transition-colors duration-200 ${highlightBg}">
+                        <!-- Pos -->
+                        <td class="py-3.5 pl-2 font-sports text-center ${positionStyle}">
+                            ${index + 1}
+                        </td>
+                        <!-- Team Badge & Name -->
+                        <td class="py-3.5 pr-2">
+                            <div class="flex items-center gap-2.5">
+                                <div class="flex-shrink-0">
+                                    ${generateTeamBadgeSVG(team.id, 'w-7 h-7')}
+                                </div>
+                                <span class="font-bold text-xs md:text-sm text-gray-100 truncate">${team.name}</span>
+                            </div>
+                        </td>
+                        <!-- Played (M) -->
+                        <td class="py-3.5 text-center font-sports text-xs font-bold text-gray-300">${team.played}</td>
+                        <!-- Won (S) -->
+                        <td class="py-3.5 text-center font-sports text-xs font-bold text-gray-300">${team.won}</td>
+                        <!-- Draw (D) -->
+                        <td class="py-3.5 text-center font-sports text-xs font-bold text-gray-300">${team.draw}</td>
+                        <!-- Lost (K) -->
+                        <td class="py-3.5 text-center font-sports text-xs font-bold text-gray-300">${team.lost}</td>
+                        <!-- Goal Stats (GF:GA (GD)) -->
+                        <td class="py-3.5 text-center font-sports text-xs text-gray-400">
+                            <span class="text-gray-200 font-semibold">${team.gf}:${team.ga}</span>
+                            <span class="ml-1 text-[11px] ${gdColorClass}">
+                                (${team.gd > 0 ? '+' : ''}${team.gd})
+                            </span>
+                        </td>
+                        <!-- Points -->
+                        <td class="py-3.5 text-center font-sports text-sm font-extrabold ${ptsColorClass}">${team.pts}</td>
+                    </tr>
+                `;
+                tbody.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        function updatePodium(sortedTeams, playedMatchesCount) {
+            const podiumCard = document.getElementById('champion-podium-card');
+            const glowContainer = document.getElementById('podium-glow-container');
+            const trophyGlow = document.getElementById('trophy-glow');
+            const announcement = document.getElementById('podium-announcement');
+
+            // Select elements to fill
+            const t1Logo = document.getElementById('podium-team-1-logo');
+            const t1Name = document.getElementById('podium-team-1-name');
+            const t2Logo = document.getElementById('podium-team-2-logo');
+            const t2Name = document.getElementById('podium-team-2-name');
+            const t3Logo = document.getElementById('podium-team-3-logo');
+            const t3Name = document.getElementById('podium-team-3-name');
+
+            // Grab the top 3 from sorted teams
+            const first = sortedTeams[0];
+            const second = sortedTeams[1];
+            const third = sortedTeams[2];
+
+            // Update SVGs
+            t1Logo.innerHTML = generateTeamBadgeSVG(first.id, 'w-14 h-14');
+            t2Logo.innerHTML = generateTeamBadgeSVG(second.id, 'w-10 h-10');
+            t3Logo.innerHTML = generateTeamBadgeSVG(third.id, 'w-10 h-10');
+
+            // Update Names
+            t1Name.innerText = first.name;
+            t2Name.innerText = second.name;
+            t3Name.innerText = third.name;
+
+            const sportText = activeSport === 'futsal' ? 'Futsal' : 'Bola Jaring';
+
+            // If tournament is complete, unlock glorious world cup styling
+            if (playedMatchesCount === 6) {
+                podiumCard.className = `glass-card rounded-2xl p-6 shadow-2xl relative overflow-hidden transition-all duration-500 transform scale-[1.02] border ${activeSport === 'futsal' ? 'border-fifa-gold' : 'border-pink-500'}`;
+                glowContainer.style.opacity = '1';
+                trophyGlow.style.opacity = '1';
+                announcement.innerHTML = `
+                    <div class="${activeSport === 'futsal' ? 'text-fifa-gold' : 'text-pink-400'} font-sports font-black text-sm uppercase tracking-widest animate-bounce mb-1">
+                        🏆 TAHNIAH KEPADA ${first.name.toUpperCase()}! 🏆
+                    </div>
+                    <span class="text-gray-300">Juara Kejohanan ${sportText} Jemputan 2026 dengan kutipan mata mutlak sebanyak ${first.pts} mata.</span>
+                `;
+            } else {
+                podiumCard.className = "glass-card rounded-2xl p-6 shadow-2xl relative overflow-hidden transition-all duration-500 transform border border-transparent";
+                glowContainer.style.opacity = '0';
+                trophyGlow.style.opacity = '0';
+                announcement.innerHTML = `
+                    <span class="text-gray-400">Sila selesaikan baki <span class="${activeSport === 'futsal' ? 'text-fifa-accent' : 'text-pink-400'} font-bold">${6 - playedMatchesCount}</span> perlawanan untuk menobatkan Juara Kejohanan ${sportText}!</span>
+                `;
+            }
+        }
+
+        // Toggle Admin login overlay
+        function toggleAdminMode() {
+            if (isAdmin) {
+                isAdmin = false;
+                sessionStorage.removeItem('isAdmin');
+                showToast("Berjaya log keluar daripada pentadbiran.", "info");
+                updateAdminUI();
+            } else {
+                const modal = document.getElementById('admin-modal');
+                if (modal) {
+                    modal.classList.remove('hidden');
+                    document.getElementById('admin-password-input').focus();
+                }
+            }
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                document.getElementById('admin-password-input').value = '';
+            }
+        }
+
+        function verifyAdminPassword() {
+            const pwInput = document.getElementById('admin-password-input');
+            // Menggunakan fungsi btoa() untuk membandingkan kata laluan dalam format Base64 bagi mengelakkan carian teks mudah alih
+            if (window.btoa && window.btoa(pwInput.value) === 'YWRtaW4yMDI2') {
+                isAdmin = true;
+                sessionStorage.setItem('isAdmin', 'true');
+                showToast("Akses Pengurus Dibenarkan! Anda kini boleh menukar skor.", "success");
+                closeAdminModal();
+                updateAdminUI();
+            } else {
+                showToast("Kata laluan salah! Cuba lagi.", "error");
+                pwInput.value = '';
+                pwInput.focus();
+            }
+        }
+
+        // Update elements accessibility according to authorization scope
+        function updateAdminUI() {
+            const btnIcon = document.getElementById('admin-btn-icon');
+            const btnText = document.getElementById('admin-btn-text');
+            const toggleBtn = document.getElementById('admin-toggle-btn');
+            const label = document.getElementById('access-helper-label');
+
+            const simulateBtn = document.querySelector('button[onclick="simulateTournament()"]');
+            const resetBtn = document.querySelector('button[onclick="resetTournament()"]');
+
+            if (isAdmin) {
+                btnIcon.className = "fa-solid fa-lock-open text-fifa-green";
+                btnText.innerText = "ADMIN AKTIF";
+                toggleBtn.className = "bg-gradient-to-r from-gray-900 to-black text-white font-bold p-3.5 rounded-full shadow-2xl hover:scale-105 transition duration-300 border border-fifa-green hover:border-fifa-green flex items-center justify-center gap-2 glow-cyan";
+                
+                label.className = "text-xs text-fifa-green font-semibold italic flex items-center gap-1";
+                label.innerHTML = `<i class="fa-solid fa-lock-open"></i> Mod Admin: Penulisan skor diaktifkan`;
+
+                if (simulateBtn) simulateBtn.className = "bg-gradient-to-r from-fifa-accent to-blue-600 hover:from-fifa-accent/90 hover:to-blue-700 text-fifa-dark font-extrabold text-xs px-4 py-2 rounded-xl transition duration-300 transform hover:scale-105 shadow-md flex items-center justify-center gap-1.5";
+                if (resetBtn) resetBtn.className = "bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs px-4 py-1.5 rounded-xl transition duration-300 border border-gray-700 hover:border-red-500/50 flex items-center justify-center gap-1.5";
+            } else {
+                btnIcon.className = "fa-solid fa-lock text-red-400 animate-pulse";
+                btnText.innerText = "PELAWAT";
+                toggleBtn.className = "bg-gradient-to-r from-gray-800 to-gray-900 text-white font-bold p-3.5 rounded-full shadow-2xl hover:scale-105 transition duration-300 border border-gray-700 hover:border-fifa-accent flex items-center justify-center gap-2";
+                
+                label.className = "text-xs text-red-400 font-semibold italic flex items-center gap-1";
+                label.innerHTML = `<i class="fa-solid fa-lock"></i> Sila log masuk admin untuk menukar skor`;
+
+                if (simulateBtn) simulateBtn.className = "bg-gray-800/40 text-gray-500 font-extrabold text-xs px-4 py-2 rounded-xl border border-gray-700 cursor-not-allowed flex items-center justify-center gap-1.5";
+                if (resetBtn) resetBtn.className = "bg-gray-800/40 text-gray-500 font-bold text-xs px-4 py-1.5 rounded-xl border border-gray-700 cursor-not-allowed flex items-center justify-center gap-1.5";
+            }
+
+            renderMatches();
+            calculateAndRenderAll();
+        }
+
+        // Initialize App on load
+        window.onload = function() {
+            updateAdminUI();
+
+            // Password Modal Keyboard Accessibility (Submit on Enter)
+            const inputField = document.getElementById('admin-password-input');
+            if (inputField) {
+                inputField.addEventListener('keydown', function(event) {
+                    if (event.key === 'Enter') {
+                        verifyAdminPassword();
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
